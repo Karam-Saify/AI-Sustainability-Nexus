@@ -1,0 +1,135 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Explore Projects - Ecowise{% endblock %}
+
+{% block content %}
+<div class="bg-surface py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-3">
+                <div class="d-lg-none mb-4">
+                    <button class="btn btn-secondary w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas"><i class="bi bi-funnel"></i> Filters</button>
+                </div>
+                <div class="d-none d-lg-block sticky-top" style="top: 90px;">
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold font-heading mb-4">Filter Projects</h5>
+                            <form method="get">
+                                <div class="mb-4">
+                                    <label class="form-label small text-uppercase text-muted fw-bold">Search</label>
+                                    <input type="search" name="q" class="form-control" placeholder="Keywords..." value="{{ search_query }}">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label small text-uppercase text-muted fw-bold">Category</label>
+                                    <select name="category" class="form-select">
+                                        <option value="">All Categories</option>
+                                        <option value="ENERGY"{% if current_category == "ENERGY" %} selected{% endif %}>Energy</option>
+                                        <option value="WATER"{% if current_category == "WATER" %} selected{% endif %}>Water</option>
+                                        <option value="RECYCLING"{% if current_category == "RECYCLING" %} selected{% endif %}>Recycling</option>
+                                        <option value="AGRICULTURE"{% if current_category == "AGRICULTURE" %} selected{% endif %}>Agriculture</option>
+                                        <option value="CLIMATE_TECH"{% if current_category == "CLIMATE_TECH" %} selected{% endif %}>Climate Tech</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label small text-uppercase text-muted fw-bold">Stage</label>
+                                    <select name="stage" class="form-select">
+                                        <option value="">All Stages</option>
+                                        <option value="IDEA"{% if current_stage == "IDEA" %} selected{% endif %}>Idea</option>
+                                        <option value="PROTOTYPE"{% if current_stage == "PROTOTYPE" %} selected{% endif %}>Prototype</option>
+                                        <option value="PILOT"{% if current_stage == "PILOT" %} selected{% endif %}>Pilot</option>
+                                        <option value="SCALING"{% if current_stage == "SCALING" %} selected{% endif %}>Scaling</option>
+                                    </select>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary">Apply Filters</button>
+                                    {% if search_query or current_category or current_stage %}<a href="{% url 'project_browse' %}" class="btn btn-outline-secondary btn-sm">Clear All</a>{% endif %}
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold font-heading mb-1">Explore Projects</h1>
+                        <p class="text-muted mb-0">Discover sustainable innovations.</p>
+                    </div>
+                    <span class="badge bg-white text-muted border shadow-sm px-3 py-2 rounded-pill">{{ projects|length }} results</span>
+                </div>
+                {% if current_category or current_stage or search_query %}
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    {% if current_category %}<a href="?q={{ search_query }}&stage={{ current_stage }}" class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill text-decoration-none">{{ current_category }} <i class="bi bi-x-lg small"></i></a>{% endif %}
+                    {% if current_stage %}<a href="?q={{ search_query }}&category={{ current_category }}" class="badge bg-info-subtle text-info px-3 py-2 rounded-pill text-decoration-none">{{ current_stage }} <i class="bi bi-x-lg small"></i></a>{% endif %}
+                    {% if search_query %}<a href="?category={{ current_category }}&stage={{ current_stage }}" class="badge bg-warning-subtle text-warning px-3 py-2 rounded-pill text-decoration-none">"{{ search_query }}" <i class="bi bi-x-lg small"></i></a>{% endif %}
+                </div>
+                {% endif %}
+                <div class="row g-4">
+                    {% for project in projects %}
+                    {% include 'components/project_card.html' with project=project %}
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm rounded-3 text-center py-5">
+                            <div class="card-body">
+                                <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-muted" style="width: 80px; height: 80px;"><i class="bi bi-search fs-2"></i></div>
+                                <h4 class="fw-bold font-heading mb-2">No projects found</h4>
+                                <p class="text-muted mb-4">Try adjusting your search or filters.</p>
+                                <a href="{% url 'project_browse' %}" class="btn btn-primary">Clear Filters</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% if is_paginated %}
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center gap-2">
+                        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link rounded-3 border-0 shadow-sm px-3" href="?page={{ page_obj.previous_page_number }}"><i class="bi bi-chevron-left"></i></a></li>{% endif %}
+                        <li class="page-item disabled"><span class="page-link border-0 bg-transparent fw-bold text-muted px-3">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+                        {% if page_obj.has_next %}<li class="page-item"><a class="page-link rounded-3 border-0 shadow-sm px-3" href="?page={{ page_obj.next_page_number }}"><i class="bi bi-chevron-right"></i></a></li>{% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="offcanvas offcanvas-start" tabindex="-1" id="filterOffcanvas">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title font-heading fw-bold">Filters</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <form method="get">
+            <div class="mb-4">
+                <label class="form-label small text-uppercase text-muted fw-bold">Search</label>
+                <input type="search" name="q" class="form-control" placeholder="Keywords..." value="{{ search_query }}">
+            </div>
+            <div class="mb-4">
+                <label class="form-label small text-uppercase text-muted fw-bold">Category</label>
+                <select name="category" class="form-select">
+                    <option value="">All</option>
+                    <option value="ENERGY"{% if current_category == "ENERGY" %} selected{% endif %}>Energy</option>
+                    <option value="WATER"{% if current_category == "WATER" %} selected{% endif %}>Water</option>
+                    <option value="RECYCLING"{% if current_category == "RECYCLING" %} selected{% endif %}>Recycling</option>
+                    <option value="AGRICULTURE"{% if current_category == "AGRICULTURE" %} selected{% endif %}>Agriculture</option>
+                    <option value="CLIMATE_TECH"{% if current_category == "CLIMATE_TECH" %} selected{% endif %}>Climate Tech</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="form-label small text-uppercase text-muted fw-bold">Stage</label>
+                <select name="stage" class="form-select">
+                    <option value="">All</option>
+                    <option value="IDEA"{% if current_stage == "IDEA" %} selected{% endif %}>Idea</option>
+                    <option value="PROTOTYPE"{% if current_stage == "PROTOTYPE" %} selected{% endif %}>Prototype</option>
+                    <option value="PILOT"{% if current_stage == "PILOT" %} selected{% endif %}>Pilot</option>
+                    <option value="SCALING"{% if current_stage == "SCALING" %} selected{% endif %}>Scaling</option>
+                </select>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary py-3">Apply Filters</button>
+                <a href="{% url 'project_browse' %}" class="btn btn-outline-secondary">Clear All</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

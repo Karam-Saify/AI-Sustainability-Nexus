@@ -1,0 +1,144 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Overview - Ecowise Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="container-fluid p-0">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="h3 fw-bold font-heading mb-1">
+                {% if view_mode == 'ANALYTICAL' %}Analytical Insights{% else %}Operational Overview{% endif %}
+            </h2>
+            <p class="text-muted small mb-0">Welcome back, {{ user.username }}. Here's what's happening today.</p>
+        </div>
+        <div class="text-end">
+            <span
+                class="badge {% if view_mode == 'ANALYTICAL' %}bg-info{% else %}bg-success{% endif %} rounded-pill px-3 py-2">
+                {{ view_mode }} MODE
+            </span>
+        </div>
+    </div>
+
+    {% if view_mode == 'ANALYTICAL' %}
+    <!-- ANALYTICAL VIEW -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4">
+                <h6 class="text-muted text-uppercase small fw-bold mb-3">Project Velocity</h6>
+                <div class="display-5 fw-bold text-primary mb-2">+12%</div>
+                <div class="text-success small"><i class="bi bi-arrow-up"></i> vs last month</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4">
+                <h6 class="text-muted text-uppercase small fw-bold mb-3">Team Engagement</h6>
+                <div class="display-5 fw-bold text-primary mb-2">94%</div>
+                <div class="text-muted small">Active participation score</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4">
+                <h6 class="text-muted text-uppercase small fw-bold mb-3">Impact Metrics</h6>
+                <div class="display-5 fw-bold text-primary mb-2">2.4k</div>
+                <div class="text-muted small">Total CO2 offset (tons)</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-5 mb-4 bg-white text-center">
+        <div class="py-5">
+            <i class="bi bi-bar-chart-line text-muted" style="font-size: 3rem; opacity: 0.3;"></i>
+            <h5 class="mt-3">Deep Insights Rendering...</h5>
+            <p class="text-muted">Detailed analytical charts would appear here in the production version.</p>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- STANDARD VIEW -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4 mb-4">
+                <h5 class="fw-bold mb-4">Active Tasks</h5>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex align-items-center gap-3 border-0 px-0 py-3">
+                        <input class="form-check-input" type="checkbox">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 fw-bold">Review Q1 Sustainability Report</h6>
+                            <span class="badge bg-light text-muted fw-normal">Project Alpha</span>
+                        </div>
+                        <div class="text-danger small">Today</div>
+                    </div>
+                    <div class="list-group-item d-flex align-items-center gap-3 border-0 px-0 py-3">
+                        <input class="form-check-input" type="checkbox">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 fw-bold">Sync with Investor Group B</h6>
+                            <span class="badge bg-light text-muted fw-normal">Fundraising</span>
+                        </div>
+                        <div class="text-muted small">Tomorrow</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <h5 class="fw-bold mb-4">Recent Activity</h5>
+                <div class="vstack gap-4">
+                    <div class="d-flex gap-3">
+                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center"
+                            style="width: 35px; height: 35px;">
+                            <i class="bi bi-chat-dots text-primary"></i>
+                        </div>
+                        <div>
+                            <div class="small fw-bold">Sarah commented on Project X</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">10 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center"
+                            style="width: 35px; height: 35px;">
+                            <i class="bi bi-file-earmark-plus text-primary"></i>
+                        </div>
+                        <div>
+                            <div class="small fw-bold">New proposal from Team Lead</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">2 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="fw-bold mb-4">My Teams</h5>
+                <div class="row g-3">
+                    {% for team in teams %}
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded-3 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary text-white p-2 rounded">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">{{ team.name }}</div>
+                                    <div class="text-muted small">Active</div>
+                                </div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted"></i>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center py-4">
+                        <p class="text-muted">You are not a member of any teams yet.</p>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill">+ Create Team</button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-5">
+    <h1 class="display-5 fw-bold font-heading">Matches</h1>
+    <p class="text-muted lead">Discover your most compatible partners.</p>
+</div>
+
+{% if user.profile.role == 'OWNER' %}
+<ul class="nav nav-pills mb-4 gap-2" id="matchTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active rounded-pill px-4" id="projects-tab" data-bs-toggle="tab"
+            data-bs-target="#projects" type="button">Project Collaborations</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link rounded-pill px-4" id="investors-tab" data-bs-toggle="tab" data-bs-target="#investors"
+            type="button">Investor Interest</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="matchTabsContent">
+    <!-- Project Matches -->
+    <div class="tab-pane fade show active" id="projects" role="tabpanel">
+        <div class="row g-4">
+            {% for match in project_matches %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-lift">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill">Match Score</span>
+                            <span class="fw-bold text-primary">{{ match.score }}%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ match.score }}%">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body px-4">
+                        <small class="text-muted d-block mb-2">Matched with your project: <span
+                                class="fw-bold text-dark">{{ match.project_a.title }}</span></small>
+                        <h5 class="card-title fw-bold mb-2">{{ match.project_b.title }}</h5>
+                        <p class="card-text text-muted small mb-3">{{ match.project_b.summary|truncatechars:100 }}</p>
+
+                        <div class="bg-light rounded p-3 mb-3">
+                            <h6 class="small fw-bold text-uppercase text-muted mb-2">Why Matched</h6>
+                            <ul class="list-unstyled small mb-0">
+                                {% for reason in match.reasons %}
+                                <li class="d-flex align-items-start mb-1">
+                                    <span class="text-success me-2">✓</span> {{ reason }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 px-4 pb-4">
+                        <a href="{% url 'project_detail' match.project_b.pk %}"
+                            class="btn btn-outline-primary w-100">View Project</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                {% include 'components/empty_state.html' with title="No project matches yet" message="We're still
+                looking for the perfect partners for you." %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Investor Matches -->
+    <div class="tab-pane fade" id="investors" role="tabpanel">
+        <div class="row g-4">
+            {% for match in investor_matches %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-lift">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success-subtle text-success rounded-pill">Investor Match</span>
+                            <span class="fw-bold text-success">{{ match.score }}%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {{ match.score }}%">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body px-4">
+                        <small class="text-muted d-block mb-2">For your project: <span class="fw-bold text-dark">{{
+                                match.project.title }}</span></small>
+                        <h5 class="card-title fw-bold mb-1">{{ match.investor.user.username }}</h5>
+                        <p class="text-muted small mb-3">{{ match.investor.organization }}</p>
+
+                        <div class="bg-light rounded p-3 mb-3">
+                            <h6 class="small fw-bold text-uppercase text-muted mb-2">Why Matched</h6>
+                            <ul class="list-unstyled small mb-0">
+                                {% for reason in match.reasons %}
+                                <li class="d-flex align-items-start mb-1">
+                                    <span class="text-success me-2">✓</span> {{ reason }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 px-4 pb-4">
+                        <button class="btn btn-outline-success w-100">Message Investor</button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                {% include 'components/empty_state.html' with title="No investor matches yet" message="Keep your project
+                details up to date to attract investors." %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% elif user.profile.role == 'INVESTOR' %}
+<div class="row g-4">
+    {% for match in matches %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm hover-lift">
+            <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-success-subtle text-success rounded-pill">Match Score</span>
+                    <span class="fw-bold text-success">{{ match.score }}%</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ match.score }}%"></div>
+                </div>
+            </div>
+            <div class="card-body px-4">
+                <h5 class="card-title fw-bold mb-2">{{ match.project.title }}</h5>
+                <p class="card-text text-muted small mb-3">{{ match.project.summary|truncatechars:100 }}</p>
+
+                <div class="bg-light rounded p-3 mb-3">
+                    <h6 class="small fw-bold text-uppercase text-muted mb-2">Why Matched</h6>
+                    <ul class="list-unstyled small mb-0">
+                        {% for reason in match.reasons %}
+                        <li class="d-flex align-items-start mb-1">
+                            <span class="text-success me-2">✓</span> {{ reason }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="card-footer bg-white border-top-0 px-4 pb-4">
+                <a href="{% url 'project_detail' match.project.pk %}" class="btn btn-outline-success w-100">View
+                    Project</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        {% include 'components/empty_state.html' with title="No matches found" message="We'll notify you when projects
+        match your criteria." %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

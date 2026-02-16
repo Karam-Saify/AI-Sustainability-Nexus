@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Building the Infrastructure for Sustainable Progress{% endblock %}
+
+{% block content %}
+<!-- Premium Sticky Hero -->
+<section class="hero-wrapper">
+    <img src="{% static 'images/about_hero.jpg' %}" alt="Our Team" class="hero-image" loading="lazy">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4 font-heading">Building the Infrastructure for <span
+                            class="text-primary">Sustainable Progress</span></h1>
+                    <p class="lead text-white-50 mb-0 fs-4">
+                        Ecowise is a precision-matching platform designed to bridge the gap between sustainability
+                        founders,
+                        strategic collaborators, and impact investors. We replace fragmented networking with
+                        transparent,
+                        data-driven signals.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="section-spacing bg-white">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge bg-primary mb-3">Our Mission</span>
+                <h2 class="display-5 fw-bold mb-4">Accelerating the Global Transition</h2>
+                <p class="fs-5 text-muted mb-4">
+                    The global transition to sustainability is currently hindered by a coordination problem.
+                    High-potential founders struggle to find the right partners, while investors struggle to filter for
+                    true scalability.
+                </p>
+                <p class="fs-5 text-muted">
+                    Ecowise exists to solve this fragmentation. We provide a structured ecosystem where sustainability
+                    initiatives are not just published, but actively matched with the resources required to move from
+                    pilot to planetary scale.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="p-4 rounded-4 bg-light h-100 border shadow-sm">
+                            <i class="bi bi-eye text-primary fs-3 mb-3 d-block"></i>
+                            <h4 class="fw-bold mb-2">Transparency</h4>
+                            <p class="small text-muted mb-0">Complete clarity in needs and offers ensures efficient
+                                partnerships.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-4 rounded-4 bg-light h-100 border shadow-sm">
+                            <i class="bi bi-graph-up text-primary fs-3 mb-3 d-block"></i>
+                            <h4 class="fw-bold mb-2">Scalability</h4>
+                            <p class="small text-muted mb-0">We prioritize projects that prove a path to measurable
+                                impact.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-4 rounded-4 bg-light h-100 border shadow-sm">
+                            <i class="bi bi-lightning-charge text-primary fs-3 mb-3 d-block"></i>
+                            <h4 class="fw-bold mb-2">Action</h4>
+                            <p class="small text-muted mb-0">Our platform is built to facilitate real-world outcomes.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-4 rounded-4 bg-light h-100 border shadow-sm">
+                            <i class="bi bi-trophy text-primary fs-3 mb-3 d-block"></i>
+                            <h4 class="fw-bold mb-2">Success</h4>
+                            <p class="small text-muted mb-0">Win-win dynamics for both founders and investors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Story/Visual Section -->
+<section class="section-spacing bg-light">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 order-lg-2">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1000"
+                    class="img-fluid rounded-4 shadow-lg" alt="Innovation Workspace">
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <h2 class="display-5 fw-bold mb-4">Our Story</h2>
+                <p class="text-muted lead mb-4">
+                    Ecowise was born from a simple observation: the technology to solve our planet's greatest challenges
+                    exists, but the connections required to deploy it are often missing.
+                </p>
+                <p class="text-muted">
+                    We built this platform to be the missing layer of the sustainability stack—a dedicated marketplace
+                    where professional rigor meets environmental purpose. We replace serendipity with intention, helping
+                    the right people find the right projects at the right time.
+                </p>
+                <div class="mt-5 p-4 border-start border-4 border-primary bg-white rounded-3 shadow-sm">
+                    <p class="mb-0 text-main fw-medium h5">"The goal isn't just to match projects; it's to accelerate
+                        the deployment of solutions"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

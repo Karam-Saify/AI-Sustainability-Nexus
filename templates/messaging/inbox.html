@@ -1,0 +1,53 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Messages - Ecowise{% endblock %}
+
+{% block content %}
+<div class="bg-surface py-4">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h4 fw-bold font-heading text-main mb-0">Messages</h1>
+            <span class="badge bg-white text-muted border shadow-sm rounded-pill px-3 py-2">{{ threads|length }} Conversations</span>
+        </div>
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden" style="min-height: 600px;">
+            <div class="row g-0 h-100">
+                <div class="col-lg-4 border-end bg-white d-flex flex-column" style="min-height: 600px;">
+                    <div class="p-3 border-bottom bg-light">
+                        <input type="search" class="form-control bg-white border-0 shadow-sm" placeholder="Search conversations...">
+                    </div>
+                    <div class="list-group list-group-flush flex-grow-1 overflow-auto">
+                        {% for thread in threads %}
+                        <a href="{% url 'thread_detail' thread.pk %}" class="list-group-item list-group-item-action p-3 border-bottom">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 48px; height: 48px;">{% for p in thread.participants.all %}{% if p != user %}{{ p.username|make_list|first|upper }}{% endif %}{% endfor %}</div>
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="fw-bold text-truncate mb-0 text-main">{% for p in thread.participants.all %}{% if p != user %}{{ p.username }}{% endif %}{% endfor %}</h6>
+                                        <small class="text-muted flex-shrink-0 ms-2" style="font-size: 0.7rem;">{% with lm=thread.messages.last %}{% if lm %}{{ lm.created_at|timesince }}{% endif %}{% endwith %}</small>
+                                    </div>
+                                    <p class="mb-0 text-muted small text-truncate">{% with lm=thread.messages.last %}{% if lm %}{% if lm.sender == user %}<span class="fw-medium">You:</span> {% endif %}{{ lm.body|truncatechars:35 }}{% else %}<span class="fst-italic">New conversation</span>{% endif %}{% endwith %}</p>
+                                </div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="text-center p-5 my-auto">
+                            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;"><i class="bi bi-chat-quote fs-2 text-muted"></i></div>
+                            <h5 class="fw-bold text-main">No messages yet</h5>
+                            <p class="text-muted small mb-4">Connect with project owners or investors to start a conversation.</p>
+                            <a href="{% url 'project_browse' %}" class="btn btn-primary">Explore Projects</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="col-lg-8 d-none d-lg-flex flex-column align-items-center justify-content-center bg-light" style="min-height: 600px;">
+                    <div class="text-center p-5">
+                        <div class="bg-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 80px; height: 80px;"><i class="bi bi-arrow-left-circle fs-1 text-muted"></i></div>
+                        <h4 class="fw-bold text-main">Select a conversation</h4>
+                        <p class="text-muted mb-0">Pick a thread from the left to view messages.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

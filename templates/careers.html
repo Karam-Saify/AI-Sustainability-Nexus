@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Careers - Build the Technology of Transition{% endblock %}
+
+{% block content %}
+<!-- Premium Sticky Hero -->
+<section class="hero-wrapper">
+    <img src="{% static 'images/careers_hero.jpg' %}" alt="Join Our Team" class="hero-image" loading="lazy">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <span class="badge bg-primary mb-3">Join Our Team</span>
+                    <h1 class="display-3 fw-bold mb-4 font-heading">Build the Technology of <span
+                            class="text-primary">Transition</span></h1>
+                    <p class="lead text-white-50 mb-5 fs-4">
+                        Join a high-performance team dedicated to building the marketplace that will fund the next
+                        decade of
+                        sustainable innovation.
+                    </p>
+                    <div class="d-flex gap-4">
+                        <a href="#roles" class="btn btn-primary btn-cta-large shadow-lg">View Open Roles</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Principles Section -->
+<section class="section-spacing bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">Why Work at Ecowise?</h2>
+            <p class="text-muted lead">We're solving the coordination problem of the decade.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 bg-light border shadow-sm h-100">
+                    <i class="bi bi-bullseye text-primary fs-2 mb-3 d-block"></i>
+                    <h4 class="fw-bold mb-2">High Impact</h4>
+                    <p class="small text-muted mb-0">Build the engine that connects capital to urgent projects.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 bg-light border shadow-sm h-100">
+                    <i class="bi bi-cpu text-primary fs-2 mb-3 d-block"></i>
+                    <h4 class="fw-bold mb-2">Modern Stack</h4>
+                    <p class="small text-muted mb-0">Work with Django and PostgreSQL on a premium product.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 bg-light border shadow-sm h-100">
+                    <i class="bi bi-eye text-primary fs-2 mb-3 d-block"></i>
+                    <h4 class="fw-bold mb-2">Clarity</h4>
+                    <p class="small text-muted mb-0">Explainable matching over black-box algorithms.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 bg-light border shadow-sm h-100">
+                    <i class="bi bi-gem text-primary fs-2 mb-3 d-block"></i>
+                    <h4 class="fw-bold mb-2">Ownership</h4>
+                    <p class="small text-muted mb-0">Own your domain from ideation to deployment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Open Roles -->
+<section id="roles" class="section-spacing bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">Open Opportunities</h2>
+            <p class="text-muted lead">Find the role where you can make the most impact.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Role 1 -->
+                <div class="card border-0 shadow-sm p-4 p-md-5 mb-4 img-interactive">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-primary">Engineering</span>
+                                <span class="badge bg-secondary">Remote</span>
+                            </div>
+                            <h3 class="h2 fw-bold mb-3">Full-Stack Engineer</h3>
+                            <p class="text-muted mb-0">Architect the core platform, ensuring every connection is fast,
+                                secure, and reliable.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                            <a href="mailto:careers@ecowise.com" class="btn btn-outline-primary px-4">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="card border-0 shadow-sm p-4 p-md-5 mb-4 img-interactive">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-primary">Design</span>
+                                <span class="badge bg-secondary">Remote</span>
+                            </div>
+                            <h3 class="h2 fw-bold mb-3">Product Designer</h3>
+                            <p class="text-muted mb-0">Design intuitive investor dashboards and sustainability project
+                                layouts.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                            <a href="mailto:careers@ecowise.com" class="btn btn-outline-primary px-4">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Equal Opportunity -->
+<section class="section-spacing bg-white border-top">
+    <div class="container text-center">
+        <p class="text-muted small mb-0 mx-auto" style="max-width: 800px;">
+            Ecowise provides equal employment opportunities to all. We celebrate diversity and are committed to creating
+            an inclusive environment for all.
+        </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Investor Dashboard - Ecowise{% endblock %}
+
+{% block content %}
+<div class="bg-surface py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+            <div>
+                <h1 class="h3 fw-bold font-heading text-main mb-1">Investor Dashboard</h1>
+                <p class="text-muted mb-0">Discover your next sustainable investment.</p>
+            </div>
+            <a href="{% url 'project_browse' %}" class="btn btn-primary btn-lg shadow-sm">
+                <i class="bi bi-search me-2"></i>Explore New Projects
+            </a>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 bg-primary text-white overflow-hidden position-relative">
+                    <div class="position-absolute top-0 end-0 p-3 opacity-25">
+                        <i class="bi bi-graph-up-arrow" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="card-body p-4 position-relative z-1">
+                        <h6 class="text-white-50 text-uppercase fw-bold small mb-2">Capital Deployed</h6>
+                        <h2 class="display-5 fw-bold mb-0">$1.2M</h2>
+                        <p class="small text-white-50 mt-2 mb-0">Across 5 projects</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="bg-info-subtle text-info rounded-3 p-2">
+                                <i class="bi bi-bookmark-star fs-5"></i>
+                            </div>
+                        </div>
+                        <h2 class="h2 fw-bold text-main mb-1">8</h2>
+                        <p class="text-muted small mb-0">Saved Projects</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="bg-success-subtle text-success rounded-3 p-2">
+                                <i class="bi bi-stars fs-5"></i>
+                            </div>
+                        </div>
+                        <h2 class="h2 fw-bold text-main mb-1">3</h2>
+                        <p class="text-muted small mb-0">New Matches</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended Projects -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h5 fw-bold font-heading mb-0">Recommended For You</h2>
+            <a href="{% url 'project_browse' %}" class="btn btn-outline-primary btn-sm">View All</a>
+        </div>
+
+        {% if projects %}
+        <div class="row g-4">
+            {% for project in projects|slice:":6" %}
+            {% include 'components/project_card.html' with project=project %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card border-0 shadow-sm rounded-3 text-center py-5">
+            <div class="card-body">
+                <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-muted"
+                    style="width: 80px; height: 80px;">
+                    <i class="bi bi-search fs-2"></i>
+                </div>
+                <h4 class="fw-bold font-heading mb-2">No Recommendations Yet</h4>
+                <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">We're analyzing your profile to find the
+                    best matches. Explore projects in the meantime.</p>
+                <a href="{% url 'project_browse' %}" class="btn btn-primary">Explore Projects</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

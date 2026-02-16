@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Blog - The Future of Sustainable Innovation{% endblock %}
+
+{% block content %}
+<section class="section-spacing bg-white">
+    <div class="container py-5 text-center">
+        <h1 class="display-3 fw-bold mb-4 font-heading">Ecowise <span class="text-primary">Insights</span></h1>
+        <p class="lead text-muted mb-5 mx-auto" style="max-width: 600px;">
+            Our engineering and investment experts are currently preparing the first series of impact-focused analyses.
+        </p>
+
+        <div class="card border-0 shadow-lg p-5 bg-light d-inline-block">
+            <h2 class="h4 fw-bold mb-3">Coming Soon</h2>
+            <p class="text-muted mb-4">Subscribe to our newsletter to receive the first edition directly in your inbox.
+            </p>
+            <form action="{% url 'newsletter_subscribe' %}" method="POST" class="d-flex gap-2">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                <button type="submit" class="btn btn-primary px-4">Notify Me</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

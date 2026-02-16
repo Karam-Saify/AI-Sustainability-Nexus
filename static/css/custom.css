@@ -1,0 +1,388 @@
+/* Ecowise Premium Design System - "No Blue" Policy */
+
+:root {
+    /* Brand Colors - Greens & Neutrals Only */
+    --eco-primary: #10B981;
+    /* Emerald 500 */
+    --eco-primary-hover: #059669;
+    /* Emerald 600 */
+    --eco-secondary: #065F46;
+    /* Emerald 800 - Deep forest */
+    --eco-secondary-hover: #064E3B;
+    /* Emerald 900 */
+    --eco-accent: #34D399;
+    /* Emerald 400 - Mint */
+
+    /* Neutrals */
+    --eco-bg-body: #F9FAFB;
+    /* Gray 50 */
+    --eco-bg-surface: #FFFFFF;
+    /* White */
+    --eco-bg-subtle: #F3F4F6;
+    /* Gray 100 */
+    --eco-bg-dark: #111827;
+    /* Gray 900 */
+
+    --eco-text-main: #111827;
+    /* Gray 900 */
+    --eco-text-body: #4B5563;
+    /* Gray 600 */
+    --eco-text-muted: #9CA3AF;
+    /* Gray 400 */
+    --eco-text-white: #FFFFFF;
+
+    --eco-border: #E5E7EB;
+    /* Gray 200 */
+    --eco-border-hover: #D1D5DB;
+    /* Gray 300 */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+    /* Typography */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+
+    /* Layout */
+    --header-h: 80px;
+}
+
+/* Base */
+body {
+    background-color: var(--eco-bg-body);
+    color: var(--eco-text-body);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--eco-text-main);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+a {
+    color: var(--eco-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: var(--eco-primary-hover);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Navbar Enhancements */
+/* -------------------------------------------------------------------------- */
+.navbar {
+    padding: 1.25rem 0;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--eco-border);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--eco-primary) !important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    position: relative;
+    font-weight: 600;
+    color: var(--eco-text-body) !important;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background-color: var(--eco-primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--eco-primary) !important;
+}
+
+/* Strong Keyboard Focus */
+.nav-link:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--eco-primary);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hero & Sections */
+/* -------------------------------------------------------------------------- */
+.hero-wrapper {
+    position: relative;
+    z-index: 1;
+    /* Establish a stacking context for sticky children */
+    height: 150vh;
+    /* Taller height to allow sticky behavior to be visible */
+    background-color: var(--eco-bg-dark);
+    /* CRITICAL: No overflow: hidden here as it breaks position: sticky */
+}
+
+.hero-image {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
+}
+
+@media (min-width: 992px) {
+    .hero-image {
+        position: sticky;
+        top: var(--header-h);
+        height: calc(100vh - var(--header-h));
+    }
+}
+
+/* Fallback for mobile or smaller screens */
+@media (max-width: 991.98px) {
+    .hero-wrapper {
+        height: auto;
+        min-height: 60vh;
+    }
+
+    .hero-image {
+        position: relative;
+        height: 60vh;
+    }
+
+    .hero-content {
+        position: absolute;
+        height: 100%;
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.2) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* On desktop, the overlay should match the sticky image height */
+@media (min-width: 992px) {
+    .hero-overlay {
+        position: sticky;
+        top: var(--header-h);
+        height: calc(100vh - var(--header-h));
+    }
+}
+
+.hero-content {
+    position: absolute;
+    /* Position over the sticky image container */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--header-h));
+    z-index: 3;
+    display: flex;
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .hero-content {
+        position: sticky;
+        top: var(--header-h);
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Roadmap / How It Works */
+/* -------------------------------------------------------------------------- */
+.roadmap-container {
+    padding: 4rem 0;
+    position: relative;
+    z-index: 2;
+    /* Higher than .hero-wrapper to scroll OVER it */
+    background-color: var(--eco-bg-surface);
+}
+
+.roadmap-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--eco-border);
+    transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+    .roadmap-line {
+        left: 30px;
+    }
+}
+
+.roadmap-step {
+    position: relative;
+    margin-bottom: 4rem;
+    opacity: 0.6;
+    transition: all 0.5s ease;
+}
+
+.roadmap-step.active {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.roadmap-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--eco-bg-surface);
+    border: 2px solid var(--eco-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--eco-primary);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+@media (max-width: 768px) {
+    .roadmap-icon {
+        left: 30px;
+    }
+}
+
+.roadmap-content {
+    width: 45%;
+    padding: 1.5rem;
+    background: var(--eco-bg-surface);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
+}
+
+.roadmap-step:nth-child(even) .roadmap-content {
+    margin-left: auto;
+}
+
+@media (max-width: 768px) {
+    .roadmap-content {
+        width: calc(100% - 80px);
+        margin-left: 80px !important;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* UI Components */
+/* -------------------------------------------------------------------------- */
+.btn {
+    border-radius: 9999px;
+    font-weight: 700;
+    padding: 0.8rem 2rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-primary {
+    background-color: var(--eco-primary);
+    border-color: var(--eco-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--eco-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-cta-large {
+    padding: 1.5rem 3rem;
+    font-size: 1.25rem;
+}
+
+.section-spacing {
+    padding: 6rem 0;
+    position: relative;
+    z-index: 2;
+    /* Higher than .hero-wrapper to scroll OVER it */
+    background-color: var(--eco-bg-body);
+}
+
+/* No Blue overrides */
+.text-primary {
+    color: var(--eco-primary) !important;
+}
+
+.bg-primary {
+    background-color: var(--eco-primary) !important;
+}
+
+.btn-outline-primary {
+    color: var(--eco-primary);
+    border-color: var(--eco-primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--eco-primary);
+    color: white;
+}
+
+/* Messages / Alerts */
+.alert {
+    border-radius: 0.5rem;
+    border: none;
+    font-weight: 600;
+}
+
+.alert-success {
+    background-color: #DEF7EC;
+    color: #03543F;
+}
+
+/* Interactive Image Hover */
+.img-interactive {
+    transition: transform 0.5s ease;
+}
+
+.img-interactive:hover {
+    transform: scale(1.02);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

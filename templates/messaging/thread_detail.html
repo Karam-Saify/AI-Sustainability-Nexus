@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Conversation - Ecowise{% endblock %}
+
+{% block content %}
+<div class="bg-surface py-4">
+    <div class="container">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden" style="min-height: 700px;">
+            <div class="row g-0 h-100">
+
+                <!-- Thread List Pane (Left - visible on larger screens) -->
+                <div class="col-lg-4 d-none d-lg-flex flex-column border-end bg-white" style="max-height: 700px;">
+                    <div class="p-3 border-bottom bg-light">
+                        <a href="{% url 'inbox' %}" class="btn btn-light btn-sm shadow-sm w-100">
+                            <i class="bi bi-arrow-left me-2"></i> All Messages
+                        </a>
+                    </div>
+                    <div class="list-group list-group-flush overflow-auto flex-grow-1">
+                        {% for t in all_threads %}
+                        <a href="{% url 'thread_detail' t.pk %}"
+                            class="list-group-item list-group-item-action p-3 border-bottom {% if t.pk == thread.pk %}active bg-primary-subtle{% endif %}">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                    style="width: 40px; height: 40px;">
+                                    {% for p in t.participants.all %}{% if p != user %}{{ p.username|make_list|first|upper }}{% endif %}{% endfor %}
+                                </div>
+                                <div class="overflow-hidden">
+                                    <h6 class="fw-bold text-truncate mb-0 text-main small">
+                                        {% for p in t.participants.all %}{% if p != user %}{{ p.username }}{% endif %}{% endfor %}
+                                    </h6>
+                                </div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <p class="text-muted p-3 small">No other conversations.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Conversation Pane (Right) -->
+                <div class="col-lg-8 d-flex flex-column bg-light" style="max-height: 700px;">
+                    <!-- Header -->
+                    <div class="p-3 bg-white border-bottom d-flex align-items-center gap-3">
+                        <a href="{% url 'inbox' %}" class="btn btn-light btn-sm rounded-circle d-lg-none"
+                            style="width: 40px; height: 40px;">
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                        <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm"
+                            style="width: 44px; height: 44px;">
+                            {% for participant in thread.participants.all %}{% if participant != user %}{{ participant.username|make_list|first|upper }}{% endif %}{% endfor %}
+                        </div>
+                        <div>
+                            <h5 class="fw-bold font-heading text-main mb-0 small">
+                                {% for participant in thread.participants.all %}{% if participant != user %}{{ participant.username }}{% endif %}{% endfor %}
+                            </h5>
+                            <small class="text-muted" style="font-size: 0.7rem;">Active conversation</small>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="flex-grow-1 p-4 overflow-auto d-flex flex-column gap-3" id="message-area">
+                        {% for message in thread.messages.all %}
+                        <div
+                            class="d-flex {% if message.sender == user %}justify-content-end{% else %}justify-content-start{% endif %}">
+                            <div class="d-flex flex-column {% if message.sender == user %}align-items-end{% else %}align-items-start{% endif %}"
+                                style="max-width: 75%;">
+                                <div
+                                    class="p-3 rounded-3 shadow-sm {% if message.sender == user %}bg-primary text-white{% else %}bg-white text-body{% endif %}">
+                                    <p class="mb-0 small">{{ message.body }}</p>
+                                </div>
+                                <small class="text-muted mt-1" style="font-size: 0.7rem;">
+                                    {{ message.created_at|date:"g:i A" }}
+                                </small>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="text-center my-auto py-5">
+                            <div class="bg-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm"
+                                style="width: 64px; height: 64px;">
+                                <span class="fs-1">👋</span>
+                            </div>
+                            <h6 class="fw-bold text-muted">Start the conversation!</h6>
+                            <p class="small text-muted">Send a message to break the ice.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="p-3 bg-white border-top">
+                        <form method="post" class="d-flex gap-2 align-items-center">
+                            {% csrf_token %}
+                            <label for="message-input" class="visually-hidden">Your message</label>
+                            <input type="text" id="message-input" name="body"
+                                class="form-control rounded-pill bg-light border-0 shadow-sm px-4 py-3"
+                                placeholder="Type a message..." required autocomplete="off">
+                            <button
+                                class="btn btn-primary rounded-circle shadow-sm d-flex align-items-center justify-content-center flex-shrink-0"
+                                type="submit" aria-label="Send message" style="width: 48px; height: 48px;">
+                                <i class="bi bi-send-fill"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

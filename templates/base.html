@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ecowise - Smart Marketplace for Sustainable Innovation{% endblock %}</title>
+    <meta name="description" content="Connect with funding, partners, and resources for your sustainable projects.">
+
+    <!-- Fonts: Inter (Body) & Outfit (Heading) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- Custom Design System -->
+    {% load static %}
+    <link href="{% static 'css/custom.css' %}" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Premium Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                    class="bi bi-flower1" viewBox="0 0 16 16">
+                    <path
+                        d="M6.174 1.184a2 2 0 0 1 3.652 0l.348 1.056c.07.211.338.211.408 0l.348-1.056a2 2 0 0 1 3.652 0l.554 1.68a2 2 0 0 1-.717 2.207l-1.428 1.038c-.17.123-.17.377 0 .5l1.428 1.038a2 2 0 0 1 .717 2.207l-.554 1.68a2 2 0 0 1-3.652 0l-.348-1.056a.217.217 0 0 0-.408 0l-.348 1.056a2 2 0 0 1-3.652 0l-.554-1.68a2 2 0 0 1 .717-2.207l1.428-1.038a.217.217 0 0 0 0-.5l-1.428-1.038a2 2 0 0 1-.717-2.207l.554-1.68zm.68 1.428L6.3 4.292a1.78 1.78 0 0 1-.557 2.136l-1.11.806.554 1.68a.43.43 0 0 0 .154.474l1.428 1.038a1.78 1.78 0 0 1 .557 2.136l.554 1.68 1.11-.806a.43.43 0 0 0 .474-.154l1.038-1.428a1.78 1.78 0 0 1 2.136-.557l1.68.554-.806-1.11a.43.43 0 0 0-.154-.474l-1.428-1.038a1.78 1.78 0 0 1-.557-2.136l-.554-1.68-1.11.806a.43.43 0 0 0-.474.154L8.718 6.98a1.78 1.78 0 0 1-2.136.557l-1.68-.554zM8 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                </svg>
+                ecowise
+            </a>
+
+            <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'project_browse' %}active{% endif %}" href="{% url 'project_browse' %}">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'how_it_works' %}active{% endif %}" href="{% url 'how_it_works' %}">How it Works</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+
+                    {% if user.is_authenticated %}
+                    <div class="vr d-none d-lg-block mx-2 text-muted opacity-25"></div>
+
+                    <li class="nav-item"><a class="nav-link position-relative" href="{% url 'inbox' %}">
+                            <i class="bi bi-chat-text fs-5"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
+                                style="transform: translate(-40%, 40%) !important;">
+                                <span class="visually-hidden">New alerts</span>
+                            </span>
+                        </a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                style="width: 36px; height: 36px;">
+                                {{ user.username|make_list|first|upper }}
+                            </div>
+                            <span class="d-none d-lg-inline fw-medium text-dark">{{ user.username }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-3 mt-2 p-2">
+                            <li><a class="dropdown-item rounded-2" href="{% url 'dashboard' %}">Dashboard</a></li>
+                            {% if user.profile.role == 'OWNER' %}
+                            <li><a class="dropdown-item rounded-2" href="{% url 'project_list' %}">My Projects</a></li>
+                            {% endif %}
+                            <li><a class="dropdown-item rounded-2" href="{% url 'profile' %}">Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <form action="{% url 'logout' %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger rounded-2">Sign Out</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <div class="vr d-none d-lg-block mx-2 text-muted opacity-25"></div>
+                    <li class="nav-item"><a class="nav-link fw-medium text-dark" href="{% url 'login' %}">Log in</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" href="{% url 'signup' %}">Sign up free</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        {% if messages %}
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm d-flex align-items-center gap-3"
+                        role="alert">
+                        {% if message.tags == 'success' %}
+                        <i class="bi bi-check-circle-fill fs-5"></i>
+                        {% elif message.tags == 'error' %}
+                        <i class="bi bi-exclamation-circle-fill fs-5"></i>
+                        {% else %}
+                        <i class="bi bi-info-circle-fill fs-5"></i>
+                        {% endif %}
+                        <div>{{ message }}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="bg-white border-top py-5 mt-auto">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a class="d-flex align-items-center gap-2 mb-3 text-decoration-none" href="{% url 'home' %}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="var(--eco-primary)"
+                            class="bi bi-flower1" viewBox="0 0 16 16">
+                            <path
+                                d="M6.174 1.184a2 2 0 0 1 3.652 0l.348 1.056c.07.211.338.211.408 0l.348-1.056a2 2 0 0 1 3.652 0l.554 1.68a2 2 0 0 1-.717 2.207l-1.428 1.038c-.17.123-.17.377 0 .5l1.428 1.038a2 2 0 0 1 .717 2.207l-.554 1.68a2 2 0 0 1-3.652 0l-.348-1.056a.217.217 0 0 0-.408 0l-.348 1.056a2 2 0 0 1-3.652 0l-.554-1.68a2 2 0 0 1 .717-2.207l1.428-1.038a.217.217 0 0 0 0-.5l-1.428-1.038a2 2 0 0 1-.717-2.207l.554-1.68zm.68 1.428L6.3 4.292a1.78 1.78 0 0 1-.557 2.136l-1.11.806.554 1.68a.43.43 0 0 0 .154.474l1.428 1.038a1.78 1.78 0 0 1 .557 2.136l.554 1.68 1.11-.806a.43.43 0 0 0 .474-.154l1.038-1.428a1.78 1.78 0 0 1 2.136-.557l1.68.554-.806-1.11a.43.43 0 0 0-.154-.474l-1.428-1.038a1.78 1.78 0 0 1-.557-2.136l-.554-1.68-1.11.806a.43.43 0 0 0-.474.154L8.718 6.98a1.78 1.78 0 0 1-2.136.557l-1.68-.554zM8 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                        </svg>
+                        <span class="font-heading fw-bold h5 mb-0 text-main">ecowise</span>
+                    </a>
+                    <p class="text-muted small mb-4">The #1 platform for sustainable innovation. Connecting visionary
+                        founders with impact investors to build a better future.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted hover-primary"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-muted hover-primary"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-muted hover-primary"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-3 text-main">Platform</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{% url 'project_browse' %}" class="text-decoration-none text-muted">Explore Projects</a></li>
+                        <li><a href="{% url 'how_it_works' %}" class="text-decoration-none text-muted">How it Works</a></li>
+                        <li><a href="{% url 'blog' %}" class="text-decoration-none text-muted">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-3 text-main">Company</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{% url 'about' %}" class="text-decoration-none text-muted">About Us</a></li>
+                        <li><a href="{% url 'careers' %}" class="text-decoration-none text-muted">Careers</a></li>
+                        <li><a href="{% url 'contact' %}" class="text-decoration-none text-muted">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3 text-main">Weekly Impact Digest</h6>
+                    <form action="{% url 'newsletter_subscribe' %}" method="POST" class="d-flex gap-2 mb-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        <input type="email" name="email" class="form-control form-control-sm" placeholder="your@email.com" required>
+                        <button type="submit" class="btn btn-primary btn-sm px-3">Join</button>
+                    </form>
+                    <p class="small text-muted" style="font-size: 0.75rem;">Join 10,000+ sustainability leaders.</p>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top">
+                <p class="small text-muted mb-0">&copy; 2026 Ecowise Platform Inc.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="small text-decoration-none text-muted">Privacy</a>
+                    <a href="#" class="small text-decoration-none text-muted">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Set focus for accessibility
+                    target.setAttribute('tabindex', '-1');
+                    target.focus({preventScroll: true});
+                }
+            });
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

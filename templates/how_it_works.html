@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}How It Works - The Pathway to Sustainable Impact{% endblock %}
+
+{% block content %}
+<section class="section-spacing bg-white">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="display-3 fw-bold mb-3 font-heading">How Ecowise Works</h1>
+            <p class="text-muted lead fs-4 mx-auto" style="max-width: 800px;">
+                We've engineered a frictionless marketplace where technical sustainability rigor meets efficient capital
+                deployment.
+            </p>
+        </div>
+
+        <div class="position-relative mt-5 pt-5">
+            <div class="roadmap-line"></div>
+
+            <div class="roadmap-step active">
+                <div class="roadmap-icon"><i class="bi bi-person-plus"></i></div>
+                <div class="roadmap-content">
+                    <h3 class="h4 fw-bold">1. Establish Your Profile</h3>
+                    <p class="text-muted">Create a detailed project profile or investor thesis. Our structured data
+                        entry ensures your key metrics are instantly visible to the right stakeholders.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="roadmap-icon"><i class="bi bi-search"></i></div>
+                <div class="roadmap-content">
+                    <h3 class="h4 fw-bold">2. Intelligent Discovery</h3>
+                    <p class="text-muted">Browse our curated feed of sustainable innovations or use our matching signals
+                        to find partners with high technical and financial compatibility.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="roadmap-icon"><i class="bi bi-chat-dots"></i></div>
+                <div class="roadmap-content">
+                    <h3 class="h4 fw-bold">3. Strategic Connection</h3>
+                    <p class="text-muted">Initiate discussions directly on the platform. Secure funding, find pilot
+                        partners, and move from concept to deployment with professional tools.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-spacing bg-light">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-5">Ready to Get Started?</h2>
+        <div class="d-flex justify-content-center gap-4">
+            <a href="{% url 'signup' %}" class="btn btn-primary btn-cta-large">Create Your Account</a>
+            <a href="{% url 'project_browse' %}" class="btn btn-outline-primary btn-cta-large">Explore Projects</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

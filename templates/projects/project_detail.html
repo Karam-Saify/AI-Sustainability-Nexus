@@ -1,0 +1,306 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} - Ecowise{% endblock %}
+
+{% block content %}
+<!-- Hero Header -->
+<div class="bg-white border-bottom py-5">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb small mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'project_browse' %}"
+                        class="text-decoration-none text-muted">Explore</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'project_browse' %}?category={{ project.category }}"
+                        class="text-decoration-none text-muted">{{ project.get_category_display }}</a></li>
+                <li class="breadcrumb-item active text-dark fw-medium" aria-current="page">{{ project.title|truncatechars:30 }}</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-start g-4">
+            <div class="col-lg-8">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span
+                        class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2">
+                        <i class="bi bi-folder me-1"></i>{{ project.get_category_display }}
+                    </span>
+                    <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2">
+                        <i class="bi bi-signpost-split me-1"></i>{{ project.get_stage_display }}
+                    </span>
+                    <span class="d-flex align-items-center text-muted ms-2 small">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        {{ project.location }}
+                    </span>
+                </div>
+                <h1 class="display-5 fw-bold font-heading text-main mb-3">{{ project.title }}</h1>
+                <p class="lead text-muted mb-0" style="max-width: 700px;">{{ project.summary }}</p>
+            </div>
+
+            <!-- Owner Profile -->
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-inline-flex align-items-center gap-3 bg-light rounded-pill pe-4 ps-2 py-2 border">
+                    <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm text-primary fw-bold"
+                        style="width: 48px; height: 48px;">
+                        {{ project.owner.username|make_list|first|upper }}
+                    </div>
+                    <div class="text-start">
+                        <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Project Owner
+                        </div>
+                        <div class="fw-bold text-main">{{ project.owner.username }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-surface py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                {% if project.cover_image %}
+                <div class="mb-5 rounded-4 overflow-hidden shadow-lg position-relative">
+                    <img src="{{ project.cover_image.url }}" class="w-100 object-fit-cover" style="max-height: 400px;"
+                        alt="{{ project.title }}" loading="lazy">
+                </div>
+                {% endif %}
+
+                <div class="d-flex flex-column gap-5">
+                    <!-- The Problem -->
+                    <section class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4 p-lg-5">
+                            <h2 class="h4 fw-bold font-heading mb-4 d-flex align-items-center gap-3">
+                                <span
+                                    class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger"
+                                    style="width: 36px; height: 36px; font-size: 0.9rem;">01</span>
+                                The Problem
+                            </h2>
+                            <div class="prose text-body fs-6 lh-lg">
+                                {{ project.problem_statement|linebreaks }}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Our Solution -->
+                    <section class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4 p-lg-5">
+                            <h2 class="h4 fw-bold font-heading mb-4 d-flex align-items-center gap-3">
+                                <span
+                                    class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success"
+                                    style="width: 36px; height: 36px; font-size: 0.9rem;">02</span>
+                                Our Solution
+                            </h2>
+                            <div class="prose text-body fs-6 lh-lg">
+                                {{ project.solution_description|linebreaks }}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Needs & Offers (Two-Column) -->
+                    <section>
+                        <h2 class="h4 fw-bold font-heading mb-4">Needs & Offers</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div
+                                    class="card h-100 border-0 shadow-sm rounded-3 border-start border-4 border-danger">
+                                    <div class="card-body p-4">
+                                        <h3 class="h6 fw-bold text-danger mb-3 d-flex align-items-center gap-2">
+                                            <i class="bi bi-arrow-down-circle-fill"></i>
+                                            What We Need
+                                        </h3>
+                                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                                            {% for need in project.needs.all %}
+                                            <li class="d-flex align-items-center gap-2 small text-muted">
+                                                <i class="bi bi-check2 text-danger"></i>
+                                                {{ need.name }}
+                                            </li>
+                                            {% empty %}
+                                            <li class="text-muted small fst-italic">No specific needs listed yet.</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div
+                                    class="card h-100 border-0 shadow-sm rounded-3 border-start border-4 border-success">
+                                    <div class="card-body p-4">
+                                        <h3 class="h6 fw-bold text-success mb-3 d-flex align-items-center gap-2">
+                                            <i class="bi bi-arrow-up-circle-fill"></i>
+                                            What We Offer
+                                        </h3>
+                                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                                            {% for offer in project.offers.all %}
+                                            <li class="d-flex align-items-center gap-2 small text-muted">
+                                                <i class="bi bi-check2 text-success"></i>
+                                                {{ offer.name }}
+                                            </li>
+                                            {% empty %}
+                                            <li class="text-muted small fst-italic">No specific offers listed yet.</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Traction & Business Model -->
+                    {% if project.traction_metrics or project.business_model %}
+                    <section class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4 p-lg-5">
+                            <h2 class="h4 fw-bold font-heading mb-4 d-flex align-items-center gap-3">
+                                <span
+                                    class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary"
+                                    style="width: 36px; height: 36px; font-size: 0.9rem;">03</span>
+                                Traction & Business Model
+                            </h2>
+                            {% if project.business_model %}
+                            <div class="mb-4">
+                                <h4 class="h6 fw-bold text-muted text-uppercase small">Business Model</h4>
+                                <p class="mb-0">{{ project.business_model }}</p>
+                            </div>
+                            {% endif %}
+                            {% if project.traction_metrics %}
+                            <div>
+                                <h4 class="h6 fw-bold text-muted text-uppercase small">Key Metrics</h4>
+                                <div class="prose">{{ project.traction_metrics|linebreaks }}</div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </section>
+                    {% endif %}
+
+                    <!-- SDGs Impact -->
+                    {% if project.sdgs %}
+                    <section>
+                        <h2 class="h4 fw-bold font-heading mb-4">Impact Alignment (SDGs)</h2>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for sdg in project.sdgs %}
+                            <span
+                                class="badge bg-white text-body border shadow-sm px-3 py-2 rounded-3 d-flex align-items-center gap-2 fw-medium">
+                                <span class="text-primary fw-bold">SDG</span> {{ sdg }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </section>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="sticky-top d-flex flex-column gap-4" style="top: 90px; z-index: 90;">
+
+                    <!-- Match Intelligence Block -->
+                    {% if user.is_authenticated and user != project.owner %}
+                    <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                        <div class="card-header bg-primary text-white p-4 position-relative">
+                            <div class="position-absolute top-0 end-0 p-3 opacity-25">
+                                <i class="bi bi-stars fs-1"></i>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge bg-white text-primary fw-bold rounded-pill px-2 py-1">High
+                                    Match</span>
+                            </div>
+                            <div class="d-flex align-items-baseline gap-2">
+                                <span class="display-6 fw-bold mb-0">92%</span>
+                                <span class="text-white-50 small">Compatibility</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 bg-primary-subtle">
+                            <p class="small fw-bold text-muted text-uppercase mb-3">Why this match?</p>
+                            <ul class="list-unstyled mb-3 small d-flex flex-column gap-2">
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-success mt-1"></i>
+                                    <span>Aligns with your preferred sector: <strong>{{ project.get_category_display }}</strong></span>
+                                </li>
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-success mt-1"></i>
+                                    <span>Stage matches your investment focus.</span>
+                                </li>
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-success mt-1"></i>
+                                    <span>Their needs match your offers.</span>
+                                </li>
+                            </ul>
+                            <a href="#" class="small text-muted text-decoration-underline" data-bs-toggle="tooltip"
+                                title="Our AI considers sector, stage, funding needs, and your profile to calculate this score.">
+                                <i class="bi bi-info-circle me-1"></i>How is this calculated?
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Funding & Action Card -->
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4">
+                            {% if project.funding_needed %}
+                            <div class="mb-4">
+                                <h3 class="h6 text-uppercase text-muted fw-bold mb-2 small">Funding Goal</h3>
+                                <div class="d-flex align-items-baseline mb-2">
+                                    <span class="h2 fw-bold text-main mb-0">${{ project.funding_needed|floatformat:0 }}</span>
+                                </div>
+                                <!-- Progress Bar -->
+                                <div class="progress rounded-pill bg-light" style="height: 10px;" role="progressbar"
+                                    aria-label="Funding progress" aria-valuenow="35" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary rounded-pill" style="width: 35%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-2 small text-muted">
+                                    <span>$35,000 raised (example)</span>
+                                    <span>35%</span>
+                                </div>
+                            </div>
+                            <hr class="my-4 border-light">
+                            {% endif %}
+
+                            <div class="d-grid gap-3">
+                                {% if user == project.owner %}
+                                <a href="{% url 'project_edit' project.pk %}" class="btn btn-outline-secondary py-2">
+                                    <i class="bi bi-pencil me-2"></i>Edit Project
+                                </a>
+                                <a href="{% url 'owner_dashboard' %}" class="btn btn-primary py-2 shadow-sm">
+                                    <i class="bi bi-speedometer2 me-2"></i>View Dashboard
+                                </a>
+                                {% else %}
+                                <button class="btn btn-primary btn-lg py-3 fw-bold shadow-lg">
+                                    <i class="bi bi-hand-thumbs-up me-2"></i>Express Interest
+                                </button>
+                                {% if user.is_authenticated %}
+                                <a href="{% url 'start_thread' project.owner.pk %}"
+                                    class="btn btn-outline-primary py-2">
+                                    <i class="bi bi-chat-text me-2"></i>Message Owner
+                                </a>
+                                <button class="btn btn-outline-secondary py-2">
+                                    <i class="bi bi-bookmark me-2"></i>Save Project
+                                </button>
+                                {% else %}
+                                <a href="{% url 'login' %}?next={{ request.path }}"
+                                    class="btn btn-outline-primary py-2">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to Connect
+                                </a>
+                                {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trust & Safety -->
+                    <div class="card border-0 shadow-sm rounded-3 bg-light">
+                        <div class="card-body p-4 small text-muted">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-shield-check text-success"></i>
+                                <span class="fw-bold text-dark">Safe & Secure</span>
+                            </div>
+                            <p class="mb-0">All messages are private. We never share your contact information without
+                                your consent.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

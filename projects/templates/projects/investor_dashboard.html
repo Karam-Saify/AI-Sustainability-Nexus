@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="h2 fw-bold font-heading text-main mb-1">Investor Dashboard</h1>
+            <p class="text-muted mb-0">Discover your next sustainable investment.</p>
+        </div>
+        <a href="{% url 'project_browse' %}" class="btn btn-primary shadow-sm">Explore All Projects</a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 bg-primary text-white overflow-hidden position-relative">
+                <div class="position-absolute top-0 end-0 p-3 opacity-25">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor"
+                        class="bi bi-graph-up-arrow" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M0 0h1v15h15v1H0V0Zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5Z" />
+                    </svg>
+                </div>
+                <div class="card-body p-4 position-relative z-1">
+                    <h6 class="text-white-50 text-uppercase fw-bold small mb-2">Total Impact</h6>
+                    <h2 class="display-5 fw-bold mb-0">$1.2M</h2>
+                    <p class="small text-white-50 mt-2 mb-0">Deployed across 5 projects</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="bg-secondary-subtle text-secondary rounded-circle p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                class="bi bi-bookmark-star" viewBox="0 0 16 16">
+                                <path
+                                    d="M7.84 4.1a.178.178 0 0 1 .32 0l.634 1.285a.178.178 0 0 0 .134.098l1.42.206c.145.021.204.2.098.303L9.42 6.993a.178.178 0 0 0-.051.158l.242 1.414a.178.178 0 0 1-.258.187l-1.27-.668a.178.178 0 0 0-.165 0l-1.27.668a.178.178 0 0 1-.257-.187l.242-1.414a.178.178 0 0 0-.05-.158l-1.03-1.001a.178.178 0 0 1 .098-.303l1.42-.206a.178.178 0 0 0 .134-.098L7.84 4.1z" />
+                                <path
+                                    d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z" />
+                            </svg>
+                        </div>
+                        <h6 class="text-muted text-uppercase fw-bold small mb-0">Saved Projects</h6>
+                    </div>
+                    <h2 class="display-5 fw-bold text-main mb-0">8</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="bg-warning-subtle text-warning rounded-circle p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                class="bi bi-lightning-charge" viewBox="0 0 16 16">
+                                <path
+                                    d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09zM4.157 8.5H7a.5.5 0 0 1 .478.647L6.11 13.59l5.732-6.09H9a.5.5 0 0 1-.478-.647L10.89 1.41 5.158 7.5z" />
+                            </svg>
+                        </div>
+                        <h6 class="text-muted text-uppercase fw-bold small mb-0">New Matches</h6>
+                    </div>
+                    <h2 class="display-5 fw-bold text-main mb-0">3</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="h4 fw-bold font-heading mb-4">Recommended for You</h3>
+
+    {% if suggested_projects %}
+    <div class="row g-4">
+        {% for project in suggested_projects %}
+        {% include 'components/project_card.html' with project=project %}
+        {% endfor %}
+    </div>
+    {% else %}
+    {% include 'components/empty_state.html' with title="No recommendations yet" message="We're analyzing your profile
+    to find the best matches." %}
+    {% endif %}
+</div>
+{% endblock %}
